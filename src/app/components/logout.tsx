@@ -1,6 +1,6 @@
-import { signOut } from "../actions";
+import { signOut } from "../../actions";
 
-export default async function LogoutComponent() {
+export default function LogoutComponent() {
     return (
         <div>
             <form action={signOut}>
