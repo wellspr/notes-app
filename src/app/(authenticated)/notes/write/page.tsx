@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { EditorToolbar } from "@/app/slateComponents/editorToolbar";
+import { EditorControls } from "@/lib/slate";
+import { RenderBlockQuoteElement, RenderCodeElement, RenderLeaf, RenderLinkElement, RenderParagraphElement } from "@/lib/slate/custom";
+import { useCallback, useState } from "react";
 import { createEditor, Descendant } from "slate";
-import { Slate, Editable, withReact } from "slate-react";
+import { Slate, Editable, withReact, RenderElementProps, RenderLeafProps } from "slate-react";
 
 const initialValue: Descendant[] = [
     {
@@ -13,17 +16,61 @@ const initialValue: Descendant[] = [
 
 export default function WritePage() {
 
-    const editor = useState(() => withReact(createEditor()));
+    const [editor] = useState(() => withReact(createEditor()));
 
     const [noteContent, setNoteContent] = useState<Descendant[]>(initialValue);
 
+    const renderElement = useCallback((props: RenderElementProps) => {
+        switch (props.element.type) {
+            case 'code':
+                return <RenderCodeElement {...props} />;
+            case 'blockquote':
+                return <RenderBlockQuoteElement {...props} />;
+            case 'link':
+                return <RenderLinkElement {...props} />;
+            default:
+                return <RenderParagraphElement {...props} />
+        }
+    }, []);
+
+    const renderLeaf = useCallback((props: RenderLeafProps) => {
+        return <RenderLeaf {...props} />
+    }, [])
+
     return (
         <Slate
-            editor={editor[0]}
+            editor={editor}
             initialValue={initialValue}
             onChange={value => setNoteContent(value)}
         >
-            <Editable />
+            <EditorToolbar editor={editor} />
+
+            <Editable
+                placeholder="Write your note here..."
+                renderElement={renderElement}
+                renderLeaf={renderLeaf}
+                onKeyDown={event => {
+                    if (event.key === 'b' && event.ctrlKey) {
+                        event.preventDefault();
+                        EditorControls.toggleBold(editor);
+                    }
+
+                    if (event.key === 'u' && event.ctrlKey) {
+                        event.preventDefault();
+                        EditorControls.toggleUnderline(editor);
+                    }
+
+                    if (event.key === 's' && event.ctrlKey) {
+                        event.preventDefault();
+                        EditorControls.toggleStrikethrough(editor);
+                    }
+
+                    if (event.key === 'i' && event.ctrlKey) {
+                        event.preventDefault();
+                        EditorControls.toggleItalic(editor);
+                    }
+                }}
+            />
         </Slate>
     );
 }

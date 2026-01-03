@@ -2,13 +2,16 @@
 import { BaseEditor, Descendant } from 'slate'
 import { ReactEditor } from 'slate-react'
 
-type CustomElement = { type: 'paragraph'; children: CustomText[] }
-type CustomText = { text: string }
+export type CustomText = { text: string, bold?: true, italic?: true, underline?: true, strikethrough?: true }
+export type CustomElement = { type: 'paragraph'; children: CustomText[] }
+export type CodeElement = { type: 'code'; children: CustomText[] }
+export type BlockQuoteElement = { type: 'blockquote'; children: CustomText[] }
+export type LinkElement = { type: 'link'; url: string; children: CustomText[] }
 
 declare module 'slate' {
   interface CustomTypes {
     Editor: BaseEditor & ReactEditor
-    Element: CustomElement
+    Element: CustomElement | CodeElement | BlockQuoteElement | LinkElement
     Text: CustomText
   }
 }
