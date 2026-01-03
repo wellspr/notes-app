@@ -1,6 +1,7 @@
 "use server";
 
 import { auth } from "@/lib/auth";
+import { paths } from "@/utils/paths";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -16,5 +17,5 @@ export const signOut = async function () {
         headers: await headers(),
     });
 
-    redirect("/");
+    redirect(paths.login);
 }
