@@ -2,7 +2,7 @@
 
 import AuthProvider from "@/context/authContext";
 import { redirect } from "next/navigation";
-import { getSession } from "@/actions";
+import { getSession } from "@/actions/authActions";
 import { paths } from "@/utils/paths";
 import Header from "../components/header";
 

@@ -1,4 +1,4 @@
-import { signOut } from "../../actions";
+import { signOut } from "../../actions/authActions";
 
 export default function LogoutComponent() {
     return (
