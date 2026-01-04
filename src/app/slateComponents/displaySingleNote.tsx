@@ -1,0 +1,23 @@
+"use client";
+
+import { Note } from "../../../generated/prisma/client";
+import SlateEditor from "./slateEditor";
+
+export default function DisplaySingleNote({note}: {note: Note}) {
+
+    const content = JSON.parse(note.content);
+
+    return (
+        <div>
+            <h2>{note.title}</h2>
+            <div>
+
+                <SlateEditor
+                    noteTitle={note.title}
+                    noteContent={content}
+                    mode="view"
+                />
+            </div>
+        </div>
+    );
+}

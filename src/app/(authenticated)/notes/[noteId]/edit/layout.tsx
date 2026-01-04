@@ -5,7 +5,7 @@ export const metadata: Metadata = {
 	description: "Notes App for managing your notes",
 };
 
-export default function NotesPageLayout({ children }: { children: React.ReactNode }) {
+export default function NoteEditPageLayout({ children }: { children: React.ReactNode }) {
     return (
         <div>
             {children}
