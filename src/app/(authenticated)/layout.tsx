@@ -1,5 +1,6 @@
 "use server";
 
+import "./index.scss";
 import AuthProvider from "@/context/authContext";
 import { redirect } from "next/navigation";
 import { getSession } from "@/actions/authActions";

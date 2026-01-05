@@ -69,22 +69,27 @@ export default function SlateEditor({
                 renderLeaf={renderLeaf}
                 readOnly={mode === "view"}
                 onKeyDown={event => {
-                    if (event.key === 'b' && event.ctrlKey) {
+
+                    if (!event.ctrlKey) {
+                        return;
+                    }
+
+                    if (event.key === 'b') {
                         event.preventDefault();
                         EditorControls.toggleBold(editor);
                     }
 
-                    if (event.key === 'u' && event.ctrlKey) {
+                    if (event.key === 'u') {
                         event.preventDefault();
                         EditorControls.toggleUnderline(editor);
                     }
 
-                    if (event.key === 's' && event.ctrlKey) {
+                    if (event.key === 's') {
                         event.preventDefault();
                         EditorControls.toggleStrikethrough(editor);
                     }
 
-                    if (event.key === 'i' && event.ctrlKey) {
+                    if (event.key === 'i') {
                         event.preventDefault();
                         EditorControls.toggleItalic(editor);
                     }
