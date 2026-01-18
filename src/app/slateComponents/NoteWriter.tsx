@@ -5,6 +5,8 @@ import { Descendant } from "slate";
 import SlateEditor from "./slateEditor";
 import { useAuth } from "@/context/authContext";
 import { createNote } from "@/actions/notesActions";
+import { redirect } from "next/navigation";
+import { paths } from "@/utils/paths";
 
 const initialValue: Descendant[] = [
     {
@@ -31,14 +33,22 @@ export default function NoteWriter() {
             customSaveButton={
                 <button
                     className="button success"
-                    onClick={() => {
+                    onClick={async () => {
                         if (user) {
                             const noteData = {
                                 title: noteTitle,
                                 content: JSON.stringify(noteContent),
                                 userId: user.id
                             };
-                            createNote(noteData);
+                            const newNote = await createNote(noteData);
+
+                            if (!!newNote) {
+                                /* Either redirect to the details page... */
+                                //redirect(paths.noteDetail(newNote.id));
+
+                                /* ...or to the edit page */
+                                redirect(paths.editNote(newNote.id));
+                            }
                         }
                     }}>
                     Save
