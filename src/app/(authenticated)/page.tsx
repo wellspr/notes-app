@@ -1,7 +1,11 @@
 "use server";
 
+import HomepageContent from "../components/homepageContent";
+
 export default async function Home() {
 	return (
-		<div>Homepage</div>
+		<div className="homepage">
+			<HomepageContent />
+		</div>
 	);
 }

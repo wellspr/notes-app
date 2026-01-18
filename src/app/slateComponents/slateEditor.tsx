@@ -1,12 +1,14 @@
 "use client";
 
+import "./slateEditor.scss";
 import { EditorToolbar } from "@/app/slateComponents/editorToolbar";
 import { EditorControls } from "@/lib/slate";
-import { RenderBlockQuoteElement, RenderCodeElement, RenderLeaf, RenderLinkElement, RenderParagraphElement } from "@/lib/slate/custom";
+import { RenderBlockQuoteElement, RenderCodeElement, RenderImageElement, RenderLeaf, RenderLinkElement, RenderParagraphElement } from "@/lib/slate/custom";
+import { withImage, withLinks } from "@/lib/slate/plugins";
 import { Dispatch, SetStateAction, useCallback, useState } from "react";
 import { createEditor, Descendant } from "slate";
 import { Slate, Editable, withReact, RenderElementProps, RenderLeafProps } from "slate-react";
-
+import pipe from 'lodash/fp/pipe';
 
 export default function SlateEditor({
     noteTitle,
@@ -14,6 +16,7 @@ export default function SlateEditor({
     noteContent,
     setNoteContent,
     mode,
+    customSaveButton,
     children,
 }: {
     noteTitle: string,
@@ -21,10 +24,17 @@ export default function SlateEditor({
     noteContent: Descendant[],
     setNoteContent?: Dispatch<SetStateAction<Descendant[]>>,
     mode?: "edit" | "view",
+    customSaveButton?: React.ReactNode,
     children?: React.ReactNode
 }) {
 
-    const [editor] = useState(() => withReact(createEditor()));
+    const createEditorWithPlugins = pipe(
+        withReact,
+        withLinks,
+        withImage
+    );
+
+    const [editor] = useState(() => createEditorWithPlugins(createEditor()));
 
     const renderElement = useCallback((props: RenderElementProps) => {
         switch (props.element.type) {
@@ -34,6 +44,8 @@ export default function SlateEditor({
                 return <RenderBlockQuoteElement {...props} />;
             case 'link':
                 return <RenderLinkElement {...props} />;
+            case 'image':
+                return < RenderImageElement { ...props } />;
             default:
                 return <RenderParagraphElement {...props} />
         }
@@ -41,33 +53,55 @@ export default function SlateEditor({
 
     const renderLeaf = useCallback((props: RenderLeafProps) => {
         return <RenderLeaf {...props} />
-    }, [])
+    }, []);
 
     return (
         <Slate
             editor={editor}
+            
             initialValue={noteContent}
             onChange={setNoteContent ? value => setNoteContent(value) : undefined}
         >
             {
                 mode === "edit" &&
-                <input
-                    type="text"
-                    value={noteTitle}
-                    onChange={setNoteTitle ? event => setNoteTitle(event.target.value) : undefined}
-                />
-            }
+                <>
+                    <label htmlFor="note-title-input" className="note-title-label">Title:</label>
 
-            {
-                mode === "edit" &&
-                <EditorToolbar editor={editor} />
+                    <input
+                        id="note-title-input"
+                        className="note-title-input"
+                        type="text"
+                        value={noteTitle}
+                        onChange={setNoteTitle ? event => setNoteTitle(event.target.value) : undefined}
+                        placeholder="Note Title"
+                    />
+
+                    <label htmlFor="note-content-editable" className="note-content-label">Content:</label>
+
+                    <div className="editor-toolbar-area">
+                        <EditorToolbar editor={editor} />
+                        {customSaveButton}
+                    </div>
+                </>
             }
 
             <Editable
-                placeholder="Write your note here..."
+                id="note-content-editable"
+                className="slate-editable"
                 renderElement={renderElement}
                 renderLeaf={renderLeaf}
                 readOnly={mode === "view"}
+
+                onPaste={event => {
+                    event.preventDefault();
+
+                    const pastedData = event.clipboardData.getData('text/plain');
+
+                    console.log(pastedData);
+
+                    EditorControls.pasteLink(editor, pastedData);
+                }}
+
                 onKeyDown={event => {
 
                     if (!event.ctrlKey) {
@@ -93,6 +127,10 @@ export default function SlateEditor({
                         event.preventDefault();
                         EditorControls.toggleItalic(editor);
                     }
+                }}
+
+                onMouseUp={event => {
+                    EditorControls.getLinkInfo(editor);
                 }}
             />
 

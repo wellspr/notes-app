@@ -1,3 +1,4 @@
+import "./index.scss";
 import DisplaySingleNote from "@/app/slateComponents/displaySingleNote";
 import { prisma } from "@/lib/prisma";
 import { paths } from "@/utils/paths";
@@ -19,15 +20,15 @@ export default async function NotePage({ params }: { params: Promise<{ noteId: s
     }
 
     return (
-        <div>
-            <DisplaySingleNote note={note} />
-
+        <div className="note-page">
             <Link href={paths.notes}>
                 Back to Notes
-            </Link> { " | " }
+            </Link> {" | "}
             <Link href={paths.editNote(noteId)}>
                 Edit Note
             </Link>
+
+            <DisplaySingleNote note={note} />
         </div>
     );
 }

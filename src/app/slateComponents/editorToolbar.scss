@@ -1,0 +1,69 @@
+.editor-toolbar {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+}
+
+.icon {
+
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.8rem;
+    padding: 0.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+    &:hover {
+        background-color: #f0f0f0;
+        border-radius: 4px;
+    }
+}
+
+.code-icon,
+.blockquote-icon {
+    font-size: 2.6rem;
+}
+
+.slate-input-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slate-input {
+    background-color: rgba(245, 245, 220, .95);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    border-radius: .3rem;
+    width: 30rem;
+}
+
+.input-group {
+    display: flex;
+    justify-content: space-between;
+    gap: .3rem;
+
+    input {
+        flex-grow: 1;
+        max-width: 22rem;
+    }
+}
+
+.buttons-group {
+    display: flex;
+    gap: .3rem;
+    justify-content: flex-end;
+}

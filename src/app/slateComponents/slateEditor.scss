@@ -1,0 +1,40 @@
+.note-title-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.note-title-input {
+    width: 100%;
+    padding: .8rem;
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.note-content-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.editor-toolbar-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.slate-leaf.bold {
+    font-weight: bold;
+}
+.slate-leaf.italic {
+    font-style: italic;
+}
+.slate-leaf.underline {
+    text-decoration: underline;
+}
+.slate-leaf.strikethrough {
+    text-decoration: line-through;
+}

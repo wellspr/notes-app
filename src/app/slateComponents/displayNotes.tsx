@@ -1,5 +1,6 @@
 "use client";
 
+import "./displayNotes.scss";
 import { NoteData } from "@/actions/notesActions";
 import { paths } from "@/utils/paths";
 import Link from "next/link";
@@ -12,23 +13,27 @@ export default function DisplayNotes({
 }) {
 
     return (
-        notes.map(note => {
+        <div className="notes">
+            {
+                notes.map(note => {
 
-            const content = JSON.parse(note.content);
+                    const content = JSON.parse(note.content);
 
-            return (
-                <div key={note.id}>
-                    <h2>{note.title}</h2>
+                    return (
+                        <div key={note.id} className="note">
+                            <h2>{note.title}</h2>
 
-                    <SlateEditor
-                        noteTitle={note.title}
-                        noteContent={content}
-                        mode="view"
-                    />
+                            <SlateEditor
+                                noteTitle={note.title}
+                                noteContent={content}
+                                mode="view"
+                            />
 
-                    <Link href={paths.noteDetail(String(note.id))}>View Note</Link>
-                </div>
-            );
-        })
+                            <Link href={paths.noteDetail(String(note.id))}>View Note</Link>
+                        </div>
+                    );
+                })
+            }
+        </div>
     );
 }

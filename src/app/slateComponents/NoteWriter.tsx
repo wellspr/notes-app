@@ -9,7 +9,7 @@ import { createNote } from "@/actions/notesActions";
 const initialValue: Descendant[] = [
     {
         type: "paragraph",
-        children: [{ text: "A line of text in a paragraph." }],
+        children: [{ text: "" }],
     },
 ];
 
@@ -17,7 +17,7 @@ export default function NoteWriter() {
 
     const [noteContent, setNoteContent] = useState<Descendant[]>(initialValue);
 
-    const [noteTitle, setNoteTitle] = useState<string>("New Note");
+    const [noteTitle, setNoteTitle] = useState<string>("Untitled Note");
 
     const { user } = useAuth();
 
@@ -28,17 +28,22 @@ export default function NoteWriter() {
             noteContent={noteContent}
             setNoteContent={setNoteContent}
             mode="edit"
-        >
-            <button onClick={() => {
-                if (user) {
-                    const noteData = {
-                        title: noteTitle,
-                        content: JSON.stringify(noteContent),
-                        userId: user.id
-                    };
-                    createNote(noteData);
-                }
-            }}>Save</button>
-        </SlateEditor>
+            customSaveButton={
+                <button
+                    className="button success"
+                    onClick={() => {
+                        if (user) {
+                            const noteData = {
+                                title: noteTitle,
+                                content: JSON.stringify(noteContent),
+                                userId: user.id
+                            };
+                            createNote(noteData);
+                        }
+                    }}>
+                    Save
+                </button>
+            }
+        />
     );
 }

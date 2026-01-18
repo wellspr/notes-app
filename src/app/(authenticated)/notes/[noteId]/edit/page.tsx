@@ -1,3 +1,4 @@
+import "./index.scss";
 import NoteEdit from "@/app/slateComponents/NoteEdit";
 import { prisma } from "@/lib/prisma";
 import { paths } from "@/utils/paths";
@@ -19,16 +20,20 @@ export default async function NoteEditPage({ params }: { params: Promise<{ noteI
     }
 
     return (
-        <div>
-            <NoteEdit note={note} />
+        <div className="edit-page">
+            <div className="edit-page-container">
+                <NoteEdit note={note} />
 
-            <div>
-                <Link href={paths.noteDetail(noteId)}>
-                    Back to Note
-                </Link> {" | "}
-                <Link href={paths.deleteNote(noteId)}>
-                    Delete Note
-                </Link>
+                <div>
+                    <div className="buttons">
+                        <Link href={paths.noteDetail(noteId)} className="button primary">
+                            Back to Note
+                        </Link>
+                        <Link href={paths.deleteNote(noteId)} className="button danger">
+                            Delete Note
+                        </Link>
+                    </div>
+                </div>
             </div>
         </div>
     );

@@ -16,7 +16,9 @@ export default function Header() {
 
     return (
         <header className="header">
-            <h1 className="header__title">Notes App</h1>
+            <h1 className="header__title">
+                <Link href={paths.home}>Notes App</Link>
+            </h1>
 
             <nav className="header__nav">
                 <Link className="header__nav__link" href={paths.notes}>My Notes</Link>

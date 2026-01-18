@@ -1,0 +1,11 @@
+@mixin slate-editable {
+    .slate-editable {
+        min-height: 200px;
+        padding: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 1.6rem;
+        line-height: 1.5;
+        background-color: #fff;
+    }
+}

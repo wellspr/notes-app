@@ -7,8 +7,8 @@ export const metadata: Metadata = {
 
 export default function NotesPageLayout({ children }: { children: React.ReactNode }) {
     return (
-        <div>
+        <>
             {children}
-        </div>
+        </>
     );
 }

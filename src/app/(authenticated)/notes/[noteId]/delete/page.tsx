@@ -1,3 +1,4 @@
+import "./index.scss";
 import { deleteNote } from "@/actions/notesActions";
 import { paths } from "@/utils/paths";
 import Link from "next/link";
@@ -14,17 +15,21 @@ export default async function NoteDeletePage({ params }: { params: Promise<{ not
     };
 
     return (
-        <div>
-            <h2>Deleting note {noteId}</h2>
+        <div className="delete-page">
+            <h2>Deleting note</h2>
 
             <p>Are you sure you want to delete this note?</p>
 
             <form action={deleteAction}>
-                <button type="submit">Yes, delete</button>
-                {" "}
-                <Link href={paths.noteDetail(noteId)}>
-                    No, go back
-                </Link>
+                <div className="buttons">
+                    <button type="submit" className="button danger">
+                        Yes, delete
+                    </button>
+                    {" "}
+                    <Link href={paths.noteDetail(noteId)} className="button secondary">
+                        No, go back
+                    </Link>
+                </div>
             </form>
 
         </div>

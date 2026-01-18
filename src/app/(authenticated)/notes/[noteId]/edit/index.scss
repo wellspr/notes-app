@@ -1,0 +1,15 @@
+@import "../../../../../sass/mixins/slate-editable";
+
+.edit-page {
+    padding: 2rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.edit-page-container {
+    width: 100%;
+    max-width: 65rem;
+
+    @include slate-editable;
+}

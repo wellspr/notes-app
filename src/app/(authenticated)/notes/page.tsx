@@ -1,5 +1,6 @@
 "use server";
 
+import "./index.scss";
 import { getNotes } from "@/actions/notesActions";
 import { getSession } from "@/actions/authActions";
 import DisplayNotes from "@/app/slateComponents/displayNotes";
@@ -11,9 +12,7 @@ export default async function NotesPage() {
     const allNotes = await getNotes(session!.user.id);
 
     return (
-        <div>
-            This is the notes page.
-
+        <div className="notespage">
             <DisplayNotes notes={allNotes} />
         </div>
     );

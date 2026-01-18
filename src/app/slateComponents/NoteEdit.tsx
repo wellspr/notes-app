@@ -24,15 +24,20 @@ export default function NoteEdit({ note }: { note: Note }) {
             noteContent={noteContent}
             setNoteContent={setNoteContent}
             mode="edit"
-        >
-            <button onClick={() => {
-                const updates = {
-                    title: noteTitle,
-                    content: JSON.stringify(noteContent),
-                };
-                updateNote(note.id, updates);
-            }}>Save</button>
-        </SlateEditor>
+            customSaveButton={
+                <button
+                    className="button success"
+                    onClick={() => {
+                        const updates = {
+                            title: noteTitle,
+                            content: JSON.stringify(noteContent),
+                        };
+                        updateNote(note.id, updates);
+                    }}>
+                    Save
+                </button>
+            }
+        />
     );
 
 }

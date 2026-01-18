@@ -1,5 +1,5 @@
 import { RenderElementProps, RenderLeafProps } from "slate-react"
-import type { LinkElement } from "../../../slate"
+import type { ImageElement, LinkElement } from "../../../slate"
 
 export const RenderCodeElement = (props: RenderElementProps) => {
     return (
@@ -44,7 +44,7 @@ export const RenderLeaf = (props: RenderLeafProps) => {
     if (props.leaf.italic) {
         className += " italic";
     }
-    
+
     if (props.leaf.underline) {
         className += " underline";
     }
@@ -54,20 +54,17 @@ export const RenderLeaf = (props: RenderLeafProps) => {
     }
 
     return (
-        <span
-            {...props.attributes}
-
-            className={className}
-
-            style={
-                {
-                    fontWeight: props.leaf.bold ? 'bold' : 'normal',
-                    fontStyle: props.leaf.italic ? 'italic' : 'normal',
-                    textDecoration: props.leaf.underline ? 'underline' : props.leaf.strikethrough ? 'line-through' : 'none',
-                }
-            }
-        >
+        <span {...props.attributes} className={className}>
             {props.children}
         </span>
     )
 }
+
+export const RenderImageElement = (props: RenderElementProps) => (
+  <div {...props.attributes} className="slate-image-container">
+    <div contentEditable={false} className="slate-image-wrapper">
+      <img src={(props.element as ImageElement).src} alt={(props.element as ImageElement).alt} />
+    </div>
+    {props.children}
+  </div>
+)
